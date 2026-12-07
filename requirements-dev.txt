@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8
+# Independent WARC reader for tests only (Apache-2.0; manager decision 2026-09-30). Not shipped: derle.py refuses a
+# program folder that contains it.
+warcio>=1.7

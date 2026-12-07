@@ -1,0 +1,26 @@
+{
+  "ozet_hex": "7a2354ab7aa4ed4ef0b17560a9415b9a138fe9d507beb31060bd385b17d6457f",
+  "nonce": 6191167504385,
+  "yanitlar": {
+    "freetsa": {
+      "adres": "https://freetsa.org/tsr",
+      "boyut": 4641,
+      "alindi": "2026-09-29"
+    },
+    "digicert": {
+      "adres": "http://timestamp.digicert.com",
+      "boyut": 6005,
+      "alindi": "2026-09-29"
+    },
+    "sectigo_qualified": {
+      "adres": "https://timestamp.sectigo.com/qualified",
+      "boyut": 4526,
+      "alindi": "2026-09-29"
+    },
+    "globalsign": {
+      "adres": "http://timestamp.globalsign.com/tsa/r6advanced1",
+      "boyut": 7658,
+      "alindi": "2026-09-29"
+    }
+  }
+}

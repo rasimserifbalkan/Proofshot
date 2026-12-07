@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webproof"
+dynamic = ["version"]  # single source: webproof/__init__.py SURUM
+requires-python = ">=3.12"
+
+[tool.setuptools.dynamic]
+version = { attr = "webproof.SURUM" }
+
+[tool.setuptools.packages.find]
+include = ["webproof*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["ag: needs the real network (TSA, web site); skipped unless -m ag is given"]
+addopts = "-m 'not ag'"

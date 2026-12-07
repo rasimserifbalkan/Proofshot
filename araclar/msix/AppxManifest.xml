@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Proofshot for the Microsoft Store. Filled and packed by araclar/msix.py from the signed, smoke-tested Nuitka dist
+     folder; {SURUM} is SURUM with a fourth part 0. Identity exactly as reserved in Partner Center (gelkansoft.com,
+     2026-10-07; do not change). The Store signs the package after certification. Same shape as CloakPaste's
+     manifest, without a startup task or execution alias: a capture tool does not run in the background. -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap rescap">
+
+  <Identity Name="GelkanSoft.Proofshot"
+            Publisher="CN=CD6574DC-1CF2-482E-84CF-C82CF6F207C2"
+            Version="{SURUM}"
+            ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>Proofshot</DisplayName>
+    <PublisherDisplayName>Gelkansoft</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-us" />
+    <Resource Language="tr-tr" />
+  </Resources>
+
+  <Applications>
+    <Application Id="Proofshot" Executable="Proofshot.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Proofshot"
+                          Description="Turns a web page into an evidence package whose integrity and time can be verified"
+                          BackgroundColor="transparent"
+                          Square150x150Logo="Assets\Square150x150Logo.png"
+                          Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <!-- 5.16.5 one-click activation link from the key e-mail; fills the Licence window only -->
+        <uap:Extension Category="windows.protocol">
+          <uap:Protocol Name="gelkansoft-proofshot">
+            <uap:DisplayName>Proofshot</uap:DisplayName>
+          </uap:Protocol>
+        </uap:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>
