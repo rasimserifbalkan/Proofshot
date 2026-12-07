@@ -1,7 +1,7 @@
 """Proofshot. SURUM is the single version source: pyproject.toml, the About window,
 the exe version info and the installer all read it (product standard A.1)."""
 
-SURUM = "1.0.1"
+SURUM = "1.0.2"
 
 # Product name, set here only. Proofshot since 2026-10-07 (user decision; the earlier working names were never
 # released, so no data migration; history in proje.md section 9). The data folder, registry key, single-instance

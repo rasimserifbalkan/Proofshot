@@ -280,11 +280,32 @@ def _temiz_kapanis(kod, veri, ne):
                  f"line {cikis_satiri}: not packaged")
 
 
+def _wm_close_qwindow(pid):
+    import ctypes, ctypes.wintypes
+    u32 = ctypes.windll.user32
+    hedefler = []
+    @ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.wintypes.HWND, ctypes.wintypes.LPARAM)
+    def _cb(hwnd, _):
+        p = ctypes.wintypes.DWORD()
+        u32.GetWindowThreadProcessId(hwnd, ctypes.byref(p))
+        if p.value == pid:
+            cls = ctypes.create_unicode_buffer(256)
+            u32.GetClassNameW(hwnd, cls, 256)
+            if "QWindow" in cls.value:
+                hedefler.append(hwnd)
+        return True
+    u32.EnumWindows(_cb, 0)
+    for h in hedefler:
+        u32.PostMessageW(h, 0x0010, 0, 0)
+    return bool(hedefler)
+
+
 def _zorlamasiz_kapat(surec, veri, ne):
     """[M] talimat 8.2 m.3 (CloakPaste: kill() hid a 0xC0000005 on every close for months): close the program the way
-    a user does, WM_CLOSE through taskkill without /F, and let it end on its own. kill() is only the fallback after
-    the timeout, and then the build stops. taskkill's output is localised: only the process result counts."""
-    subprocess.run(["taskkill", "/PID", str(surec.pid)], capture_output=True, stdin=subprocess.DEVNULL)
+    a user does, WM_CLOSE, and let it end on its own. kill() is only the fallback after
+    the timeout, and then the build stops."""
+    if not _wm_close_qwindow(surec.pid):
+        subprocess.run(["taskkill", "/PID", str(surec.pid)], capture_output=True, stdin=subprocess.DEVNULL)
     try:
         kod = surec.wait(KAPANIS_SURE)
     except subprocess.TimeoutExpired:
